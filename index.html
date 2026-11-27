@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Best Boyfriend Ever: Official Edition</title>
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    /* ==========================================================================
+       RESET & 9:16 PHONE FRAME STAGE (BLUE, YELLOW & GREEN PALETTE)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #06283d 0%, #041c2c 55%, #02111b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .desktop-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(14, 165, 233, 0.25), transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.25), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.14), transparent 55%);
+      z-index: 0;
+    }
+
+    /* 9:16 Mobile Portrait Frame */
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 880px;
+      aspect-ratio: 9 / 16;
+      background: #06283d;
+      border-radius: 42px;
+      border: 8px solid #0b3954;
+      box-shadow:
+        0 0 0 2px rgba(250, 204, 21, 0.35),
+        0 30px 70px -10px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(16, 185, 129, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 480px) {
+      .phone-frame {
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Screen Shake Effect for Overcharge */
+    @keyframes phoneShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-5px, 3px) rotate(-0.8deg); }
+      40% { transform: translate(5px, -3px) rotate(0.8deg); }
+      60% { transform: translate(-4px, -2px) rotate(-0.5deg); }
+      80% { transform: translate(4px, 2px) rotate(0.5deg); }
+    }
+    .shake-active {
+      animation: phoneShake 0.42s ease-in-out;
+    }
+
+    /* ==========================================================================
+       TOP STORY PROGRESS BARS (8 SEGMENTS) & EDIT HINT
+       ========================================================================== */
+    .story-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 13px 16px 8px;
+      background: linear-gradient(180deg, rgba(2, 24, 43, 0.45) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .progress-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      margin-bottom: 9px;
+      pointer-events: auto;
+    }
+
+    .progress-segment {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-segment-fill {
+      width: 0%;
+      height: 100%;
+      background: #facc15;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-segment.completed .progress-segment-fill,
+    .progress-segment.active .progress-segment-fill {
+      width: 100%;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+
+    .edit-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 40, 61, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef08a;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .slide-badge-count {
+      font-size: 11px;
+      font-weight: 800;
+      color: #06283d;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       SLIDES DECK & ELECTRIC BLUE / SUNSHINE YELLOW / EMERALD GREEN GRADIENTS
+       ========================================================================== */
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 54px 18px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px) scale(0.97);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.42s;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .slide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide.prev {
+      transform: translateX(-36px) scale(0.97);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    /* 8 Creative Blue, Yellow & Green Gradients */
+    .bg-slide-1 {
+      background: linear-gradient(155deg, #0284c7 0%, #0d9488 55%, #16a34a 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-2 {
+      background: linear-gradient(155deg, #065f46 0%, #10b981 52%, #eab308 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-3 {
+      background: linear-gradient(155deg, #0c4a6e 0%, #0284c7 58%, #facc15 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-4 {
+      background: linear-gradient(155deg, #047857 0%, #0ea5e9 52%, #fde047 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-5 {
+      background: linear-gradient(155deg, #082f49 0%, #0369a1 52%, #15803d 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-6 {
+      background: linear-gradient(155deg, #0284c7 0%, #22c55e 52%, #facc15 100%);
+      color: #06283d;
+    }
+
+    .bg-slide-7 {
+      background: linear-gradient(155deg, #064e3b 0%, #059669 54%, #0284c7 100%);
+      color: #ffffff;
+    }
+
+    .bg-slide-8 {
+      background: linear-gradient(145deg, #0284c7 0%, #10b981 48%, #facc15 100%);
+      color: #ffffff;
+    }
+
+    /* Floating Stickers Layer */
+    .floating-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floater {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.78;
+      animation: floatBob 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(8deg) scale(1.1); }
+    }
+
+    .slide-body {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Editable Text Styling */
+    [contenteditable="true"] {
+      user-select: text;
+      cursor: text;
+      border-radius: 8px;
+      outline: none;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    [contenteditable="true"]:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    [contenteditable="true"]:focus {
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 2px #facc15;
+      padding: 2px 6px;
+    }
+
+    /* Shared Typography & Cards */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.22);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.3rem, 8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .slide-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.55rem, 5.8vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.12;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-sub {
+      font-size: 13.5px;
+      line-height: 1.44;
+      opacity: 0.96;
+    }
+
+    .glass-card {
+      background: rgba(6, 40, 61, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    /* ==========================================================================
+       SLIDE 1: INTERACTIVE HEART-LOCK UNLOCK BUTTON
+       ========================================================================== */
+    .unlock-btn {
+      cursor: pointer;
+      border: 2px solid #fef08a;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: #06283d;
+      background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      animation: yellowPulse 2s infinite;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .unlock-btn.unlocked {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    @keyframes yellowPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(250, 204, 21, 0.6);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32), 0 0 0 10px rgba(250, 204, 21, 0);
+      }
+    }
+
+    /* ==========================================================================
+       SLIDE 2: SO PROUD OF YOU & APPLAUSE CHEERS
+       ========================================================================== */
+    .highlight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(6, 40, 61, 0.32);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .highlight-item h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+
+    .highlight-item p {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .cheer-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #06283d;
+      background: linear-gradient(135deg, #fde047 0%, #86efac 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .cheer-btn:active {
+      transform: scale(0.95);
+    }
+
+    .praise-pop {
+      position: absolute;
+      z-index: 45;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #06283d;
+      border: 2px solid #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      animation: praiseRise 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes praiseRise {
+      0% { opacity: 0; transform: translateY(12px) scale(0.75); }
+      20% { opacity: 1; transform: translateY(0px) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-120px) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       SLIDE 3: 3D FLIP CARDS — THANK YOU FOR COMING INTO MY LIFE
+       ========================================================================== */
+    .flip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 86px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 11px 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .flip-front {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0c4a6e;
+      border: 2px solid #facc15;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #065f46 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 2px solid #fde047;
+      transform: rotateY(180deg);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       SLIDE 4: BOYFRIEND SCRATCH-OFF TICKET (<canvas>)
+       ========================================================================== */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #fef08a;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(135deg, #06283d 0%, #065f46 100%);
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .reset-scratch-btn {
+      cursor: pointer;
+      border: 1.5px solid #fef08a;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #06283d;
+      background: #fde047;
+      align-self: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       SLIDE 5: LOVE & VIBE EQUALIZER + OVERCHARGE METER
+       ========================================================================== */
+    .eq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .eq-row {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .eq-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .eq-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .eq-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .overcharge-box {
+      background: rgba(2, 17, 27, 0.55);
+      border: 1.5px solid #facc15;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .overcharge-btn {
+      cursor: pointer;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 14px;
+      margin-top: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #06283d;
+      background: linear-gradient(90deg, #38bdf8, #4ade80, #facc15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ==========================================================================
+       SLIDE 6: CUSTOM HTML5 <canvas> REWARD WHEEL
+       ========================================================================== */
+    .wheel-container {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid #06283d;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    #wheel-canvas {
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .wheel-banner {
+      background: #06283d;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spin-wheel-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7, #059669);
+      box-shadow: 0 10px 22px rgba(6, 40, 61, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       SLIDE 7: PERFORATED VIP BOYFRIEND VOUCHERS
+       ========================================================================== */
+    .voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ticket-card {
+      cursor: pointer;
+      position: relative;
+      background: #ffffff;
+      color: #06283d;
+      border-left: 8px solid #facc15;
+      border-right: 8px solid #10b981;
+      border-top: 2px dashed #0284c7;
+      border-bottom: 2px dashed #0284c7;
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .ticket-card:active {
+      transform: scale(0.97);
+    }
+
+    .ticket-stamp {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticket-card.redeemed {
+      background: #fef9c3;
+    }
+
+    .ticket-card.redeemed .ticket-stamp {
+      background: #16a34a;
+      color: #ffffff;
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    /* ==========================================================================
+       SLIDE 8: OFFICIAL CERTIFICATE & FINGERPRINT/HEART STAMP
+       ========================================================================== */
+    .award-cert {
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdf4 55%, #fefce8 100%);
+      color: #06283d;
+      border-radius: 22px;
+      padding: 16px 15px;
+      border: 3px solid #facc15;
+      box-shadow:
+        0 0 0 4px rgba(2, 132, 199, 0.55),
+        0 18px 36px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .cert-ribbon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fef08a;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .cert-recipient {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0284c7;
+      border-bottom: 2px dashed #10b981;
+      display: inline-block;
+      padding: 2px 14px 3px;
+      margin: 3px 0 8px;
+    }
+
+    .stamp-pad-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(6, 40, 61, 0.14);
+      gap: 8px;
+    }
+
+    .heart-stamp-btn {
+      cursor: pointer;
+      border: 2px dashed #0284c7;
+      border-radius: 14px;
+      padding: 6px 11px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .heart-stamp-btn.stamped {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #fef08a;
+      border-style: solid;
+      border-color: #facc15;
+      transform: scale(1.04);
+    }
+
+    .finale-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-confetti {
+      flex: 2;
+      cursor: pointer;
+      border: 2px solid #fef08a;
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: #06283d;
+      background: linear-gradient(135deg, #fde047, #4ade80);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-restart {
+      flex: 1;
+      cursor: pointer;
+      border: 1.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(6, 40, 61, 0.45);
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION DOCK & EDGE TAP ZONES
+       ========================================================================== */
+    .tap-zone {
+      position: absolute;
+      top: 48px;
+      bottom: 64px;
+      width: 12%;
+      z-index: 8;
+      cursor: pointer;
+    }
+    .tap-zone-left { left: 0; }
+    .tap-zone-right { right: 0; }
+
+    .bottom-dock {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(6, 40, 61, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+
+    .dock-btn {
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fef08a;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dock-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-dot {
+      cursor: pointer;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .dock-dot.active {
+      width: 18px;
+      background: #facc15;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-ambient"></div>
+
+  <!-- 9:16 Mobile Phone Frame -->
+  <div class="phone-frame" id="phone-frame">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Story Progress Bar (8 Slides) -->
+    <header class="story-header">
+      <div class="progress-bars" id="progress-bars">
+        <div class="progress-segment active" data-step="0"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="1"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="2"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="3"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="4"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="5"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="6"><div class="progress-segment-fill"></div></div>
+        <div class="progress-segment" data-step="7"><div class="progress-segment-fill"></div></div>
+      </div>
+
+      <div class="header-meta">
+        <div class="edit-hint-pill">
+          <span>✏️ Tap any text to edit</span>
+        </div>
+        <div class="slide-badge-count" id="slide-counter">1 / 8</div>
+      </div>
+    </header>
+
+    <!-- Edge Tap Zones -->
+    <div class="tap-zone tap-zone-left" id="tap-left" title="Previous slide"></div>
+    <div class="tap-zone tap-zone-right" id="tap-right" title="Next slide"></div>
+
+    <!-- Slides Viewport -->
+    <main class="slides-viewport" id="slides-viewport">
+      <!-- ====================================================================
+           SLIDE 1: COVER SLIDE ("BEST BOYFRIEND EVER — OFFICIAL EDITION")
+           ==================================================================== -->
+      <section class="slide bg-slide-1 active" data-index="0">
+        <div class="floating-layer">
+          <span class="floater" style="top: 13%; left: 10%; animation-delay: 0s;">💙</span>
+          <span class="floater" style="top: 19%; right: 12%; animation-delay: 1.1s;">⚡</span>
+          <span class="floater" style="bottom: 24%; left: 12%; animation-delay: 2.1s;">💚</span>
+          <span class="floater" style="bottom: 18%; right: 10%; animation-delay: 0.6s;">🌟</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag" contenteditable="true">⚡ OFFICIAL VIP EDITION</div>
+
+          <h1 class="hero-title" contenteditable="true">
+            Best<br />Boyfriend<br />Ever
+          </h1>
+
+          <div class="glass-card">
+            <p class="slide-sub" style="font-weight: 600;" contenteditable="true">
+              An interactive tribute to my favorite human—celebrating how proud I am of you and how thankful I am that you came into my life.
+            </p>
+          </div>
+
+          <button class="unlock-btn" id="unlock-btn">
+            <i class="fa-solid fa-lock" id="unlock-icon"></i>
+            <span id="unlock-text">Tap to Unlock Surprise</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 2: "SO PROUD OF YOU"
+           ==================================================================== -->
+      <section class="slide bg-slide-2" data-index="1">
+        <div class="floating-layer">
+          <span class="floater" style="top: 13%; right: 10%; animation-delay: 0.3s;">🏆</span>
+          <span class="floater" style="top: 46%; left: 6%; animation-delay: 1.4s;">🚀</span>
+          <span class="floater" style="bottom: 18%; right: 8%; animation-delay: 2s;">⭐</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag">🏆 SO PROUD OF YOU</div>
+
+          <h2 class="slide-heading" contenteditable="true">
+            I Am Endlessly Proud of You
+          </h2>
+
+          <p class="slide-sub" contenteditable="true">
+            Watching you chase your goals with dedication, resilience, and heart inspires me every single day.
+          </p>
+
+          <div class="highlight-stack">
+            <div class="highlight-item">
+              <span style="font-size: 20px;">🔥</span>
+              <div>
+                <h3 contenteditable="true">10/10 Work Ethic</h3>
+                <p contenteditable="true">You show up, put in the effort, and give your best even on the hardest days.</p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <span style="font-size: 20px;">🛡️</span>
+              <div>
+                <h3 contenteditable="true">Unshakeable Strength</h3>
+                <p contenteditable="true">Your patience, calm energy, and kindness under pressure amaze me.</p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <span style="font-size: 20px;">🌱</span>
+              <div>
+                <h3 contenteditable="true">Constant Growth</h3>
+                <p contenteditable="true">I’m always cheering in your front row as you level up in everything you do.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="cheer-btn" id="applause-btn">
+            <span>Send Applause &amp; Cheers 👏</span>
+            <span id="applause-count" style="background: #06283d; color: #facc15; padding: 2px 9px; border-radius: 99px;">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 3: "THANK YOU FOR COMING INTO MY LIFE" (INTERACTIVE FLIP CARDS)
+           ==================================================================== -->
+      <section class="slide bg-slide-3" data-index="2">
+        <div class="floating-layer">
+          <span class="floater" style="top: 14%; right: 10%; animation-delay: 0.4s;">💛</span>
+          <span class="floater" style="bottom: 18%; left: 8%; animation-delay: 1.5s;">🌊</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag">💌 DEEPEST GRATITUDE</div>
+
+          <h2 class="slide-heading" contenteditable="true">
+            Thank You For Coming Into My Life
+          </h2>
+
+          <p class="slide-sub" style="font-size: 12.5px;" contenteditable="true">
+            You turned my ordinary days into my favorite memories. Tap each card below to flip it open:
+          </p>
+
+          <div class="flip-stack">
+            <div class="flip-card" onclick="flipCard(this)">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 24px;">🏡</span>
+                    <div>
+                      <div style="font-weight: 800; font-size: 14px;" contenteditable="true">My Safe Place</div>
+                      <div style="font-size: 11px; color: #0284c7; font-weight: 700;">Tap to flip note ↻</div>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-rotate" style="color: #0284c7;"></i>
+                </div>
+                <div class="flip-back" contenteditable="true">
+                  Thank you for being my calm in every storm, listening with patience, and making me feel completely safe and loved.
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 24px;">😄</span>
+                    <div>
+                      <div style="font-weight: 800; font-size: 14px;" contenteditable="true">My Biggest Smile</div>
+                      <div style="font-size: 11px; color: #0284c7; font-weight: 700;">Tap to flip note ↻</div>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-rotate" style="color: #0284c7;"></i>
+                </div>
+                <div class="flip-back" contenteditable="true">
+                  Thank you for your jokes, your warmth, and knowing exactly how to make me laugh no matter what kind of day I had.
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 24px;">📖</span>
+                    <div>
+                      <div style="font-weight: 800; font-size: 14px;" contenteditable="true">My Favorite Chapter</div>
+                      <div style="font-size: 11px; color: #0284c7; font-weight: 700;">Tap to flip note ↻</div>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-rotate" style="color: #0284c7;"></i>
+                </div>
+                <div class="flip-back" contenteditable="true">
+                  Every moment with you is a blessing. I’m forever grateful our paths crossed and excited for everything ahead of us.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 4: BOYFRIEND SCRATCH-OFF TICKET (<canvas>)
+           ==================================================================== -->
+      <section class="slide bg-slide-4" data-index="3">
+        <div class="floating-layer">
+          <span class="floater" style="top: 14%; left: 10%; animation-delay: 0.2s;">🪙</span>
+          <span class="floater" style="bottom: 18%; right: 10%; animation-delay: 1.6s;">✨</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag">🪙 LUCKY TICKET</div>
+          <h2 class="slide-heading" contenteditable="true">Boyfriend Scratch-Off</h2>
+          <p class="slide-sub" style="font-size: 13px;">
+            Rub your finger or mouse across the golden card to reveal your hidden note &amp; perk!
+          </p>
+
+          <div class="scratch-wrapper" id="scratch-wrapper">
+            <div class="scratch-secret">
+              <span style="font-size: 32px;">🌟💛🌟</span>
+              <div style="font-family: 'Fraunces', serif; font-size: 19px; font-weight: 800; color: #fde047;" contenteditable="true">
+                JACKPOT WINNER!
+              </div>
+              <p style="font-size: 12.5px; line-height: 1.4; color: #ffffff;" contenteditable="true">
+                “You are the greatest gift in my life. Redeem this hidden card for <strong>1 Spontaneous Date Night + Unlimited Kisses!</strong>”
+              </p>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+
+          <button class="reset-scratch-btn" id="reset-scratch-btn">
+            ↺ Reset Scratch Card
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 5: LOVE & VIBE METER (TAP-TO-CHARGE EQUALIZER + OVERCHARGE)
+           ==================================================================== -->
+      <section class="slide bg-slide-5" data-index="4">
+        <div class="floating-layer">
+          <span class="floater" style="top: 14%; right: 10%; animation-delay: 0.5s;">⚡</span>
+          <span class="floater" style="bottom: 18%; left: 10%; animation-delay: 1.4s;">🔋</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag">⚡ VIBE EQUALIZER</div>
+          <h2 class="slide-heading" contenteditable="true">Love &amp; Vibe Meter</h2>
+          <p class="slide-sub" style="font-size: 12.5px;">
+            Tap any stat bar to boost it, or hit <strong>Overcharge</strong> below!
+          </p>
+
+          <div class="eq-list">
+            <div class="eq-row" onclick="chargeStat(this, 0)">
+              <div class="eq-label-row">
+                <span>🧘‍♂️ Patience &amp; Calm</span>
+                <span class="eq-val" style="color: #38bdf8;">98%</span>
+              </div>
+              <div class="eq-track">
+                <div class="eq-fill" style="width: 98%; background: #38bdf8;"></div>
+              </div>
+            </div>
+
+            <div class="eq-row" onclick="chargeStat(this, 1)">
+              <div class="eq-label-row">
+                <span>😂 Humor &amp; Good Vibes</span>
+                <span class="eq-val" style="color: #facc15;">100%</span>
+              </div>
+              <div class="eq-track">
+                <div class="eq-fill" style="width: 100%; background: #facc15;"></div>
+              </div>
+            </div>
+
+            <div class="eq-row" onclick="chargeStat(this, 2)">
+              <div class="eq-label-row">
+                <span>🫂 Cuddles &amp; Warmth</span>
+                <span class="eq-val" style="color: #4ade80;">100%</span>
+              </div>
+              <div class="eq-track">
+                <div class="eq-fill" style="width: 100%; background: #4ade80;"></div>
+              </div>
+            </div>
+
+            <div class="eq-row" onclick="chargeStat(this, 3)">
+              <div class="eq-label-row">
+                <span>🤝 Loyalty &amp; Support</span>
+                <span class="eq-val" style="color: #fde047;">100%</span>
+              </div>
+              <div class="eq-track">
+                <div class="eq-fill" style="width: 100%; background: linear-gradient(90deg, #38bdf8, #facc15);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overcharge-box">
+            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 14px;">
+              <span>Total Boyfriend Rating:</span>
+              <span id="total-vibe-score" style="color: #facc15;">100%</span>
+            </div>
+            <button class="overcharge-btn" id="overcharge-btn">
+              ⚡ OVERCHARGE LOVE METER!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 6: SPIN THE REWARD WHEEL MINI-GAME (<canvas>)
+           ==================================================================== -->
+      <section class="slide bg-slide-6" data-index="5">
+        <div class="floating-layer">
+          <span class="floater" style="top: 14%; right: 10%; animation-delay: 0.4s;">🎡</span>
+          <span class="floater" style="bottom: 18%; left: 10%; animation-delay: 1.5s;">🎁</span>
+        </div>
+
+        <div class="slide-body" style="align-items: center; text-align: center;">
+          <div class="pill-tag" style="align-self: center; background: #06283d; color: #facc15;">
+            🎡 MINI-GAME
+          </div>
+          <h2 class="slide-heading" style="color: #06283d; text-shadow: none;" contenteditable="true">
+            Spin the Reward Wheel
+          </h2>
+
+          <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="240" height="240"></canvas>
+          </div>
+
+          <div class="wheel-banner" id="wheel-banner">
+            Tap "Spin Wheel" for an instant treat! ✨
+          </div>
+
+          <button class="spin-wheel-btn" id="spin-wheel-btn">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Spin Wheel!</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 7: VIP BOYFRIEND VOUCHERS (PERFORATED TICKETS)
+           ==================================================================== -->
+      <section class="slide bg-slide-7" data-index="6">
+        <div class="floating-layer">
+          <span class="floater" style="top: 14%; right: 10%; animation-delay: 0.6s;">🎟️</span>
+          <span class="floater" style="bottom: 18%; left: 10%; animation-delay: 1.9s;">💚</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="pill-tag">🎟️ VIP VOUCHERS</div>
+          <h2 class="slide-heading" contenteditable="true">Redeemable Coupons</h2>
+          <p class="slide-sub" style="font-size: 12.5px;">
+            Tap any perforated ticket below to stamp &amp; claim it anytime:
+          </p>
+
+          <div class="voucher-list">
+            <div class="ticket-card" onclick="claimTicket(this)">
+              <div>
+                <div style="font-weight: 800; font-size: 13px;" contenteditable="true">💆‍♂️ Relaxing Back &amp; Shoulder Massage</div>
+                <div style="font-size: 11px; color: #059669; font-weight: 700;" contenteditable="true">Valid anytime • Zero expiration</div>
+              </div>
+              <span class="ticket-stamp">Claim</span>
+            </div>
+
+            <div class="ticket-card" onclick="claimTicket(this)">
+              <div>
+                <div style="font-weight: 800; font-size: 13px;" contenteditable="true">🍽️ Your Choice Dinner Date</div>
+                <div style="font-size: 11px; color: #059669; font-weight: 700;" contenteditable="true">100% your pick, no debating</div>
+              </div>
+              <span class="ticket-stamp">Claim</span>
+            </div>
+
+            <div class="ticket-card" onclick="claimTicket(this)">
+              <div>
+                <div style="font-weight: 800; font-size: 13px;" contenteditable="true">🎬 Cozy Movie &amp; Snack Marathon</div>
+                <div style="font-size: 11px; color: #059669; font-weight: 700;" contenteditable="true">Full remote &amp; snack privileges</div>
+              </div>
+              <span class="ticket-stamp">Claim</span>
+            </div>
+
+            <div class="ticket-card" onclick="claimTicket(this)">
+              <div>
+                <div style="font-weight: 800; font-size: 13px;" contenteditable="true">🛋️ Official No-Chores Day Pass</div>
+                <div style="font-size: 11px; color: #059669; font-weight: 700;" contenteditable="true">Total relaxation guaranteed</div>
+              </div>
+              <span class="ticket-stamp">Claim</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 8: OFFICIAL CERTIFICATE & FINALE
+           ==================================================================== -->
+      <section class="slide bg-slide-8" data-index="7">
+        <div class="floating-layer">
+          <span class="floater" style="top: 13%; left: 8%; animation-delay: 0.3s;">🏆</span>
+          <span class="floater" style="top: 15%; right: 10%; animation-delay: 1.1s;">💙</span>
+          <span class="floater" style="bottom: 18%; right: 8%; animation-delay: 1.8s;">💚</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="award-cert">
+            <div class="cert-ribbon">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div style="font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #059669; margin-bottom: 3px;">
+              OFFICIAL CERTIFICATE OF EXCELLENCE
+            </div>
+            <h2 style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 800; color: #06283d;" contenteditable="true">
+              Best Boyfriend Ever
+            </h2>
+            <p style="font-size: 11px; color: #0369a1; font-weight: 700;">Proudly presented to</p>
+
+            <div class="cert-recipient" contenteditable="true">My Favorite Person</div>
+
+            <p style="font-size: 12px; line-height: 1.4; color: #06283d;" contenteditable="true">
+              In recognition of making me endlessly proud, bringing pure joy into my life, and being my #1 partner every single day.
+            </p>
+
+            <div class="stamp-pad-row">
+              <div style="text-align: left;">
+                <div style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 700; font-size: 13px; color: #0284c7;" contenteditable="true">
+                  Your Girlfriend 💙
+                </div>
+                <div style="font-size: 10px; color: #059669; font-weight: 700;" contenteditable="true">November 2026</div>
+              </div>
+
+              <button class="heart-stamp-btn" id="heart-stamp-btn">
+                <i class="fa-solid fa-fingerprint"></i>
+                <span id="stamp-label">Sign with Love</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="finale-row">
+            <button class="btn-confetti" id="finale-confetti-btn">
+              Celebrate! 🎉
+            </button>
+            <button class="btn-restart" onclick="goToSlide(0)">
+              ↺ Replay
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="bottom-dock" aria-label="Slide navigation">
+      <button class="dock-btn" id="prev-btn" aria-label="Previous slide">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="dock-dots" id="dock-dots">
+        <button class="dock-dot active" data-dot="0" aria-label="Slide 1"></button>
+        <button class="dock-dot" data-dot="1" aria-label="Slide 2"></button>
+        <button class="dock-dot" data-dot="2" aria-label="Slide 3"></button>
+        <button class="dock-dot" data-dot="3" aria-label="Slide 4"></button>
+        <button class="dock-dot" data-dot="4" aria-label="Slide 5"></button>
+        <button class="dock-dot" data-dot="5" aria-label="Slide 6"></button>
+        <button class="dock-dot" data-dot="6" aria-label="Slide 7"></button>
+        <button class="dock-dot" data-dot="7" aria-label="Slide 8"></button>
+      </div>
+
+      <button class="dock-btn" id="next-btn" aria-label="Next slide">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       WEB AUDIO SYNTHESIZER (CHIMES, TICKS & CELEBRATIONS — ZERO EXTERNAL URLS)
+       ========================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'triangle', delay = 0) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playChord(freqs = [523.25, 659.25, 783.99]) {
+      freqs.forEach((f, idx) => playTone(f, 0.22, 'triangle', idx * 0.065));
+    }
+
+    /* ==========================================================================
+       8-SLIDE NAVIGATION (SWIPE, EDGE TAPS, BOTTOM DOCK, KEYBOARD)
+       ========================================================================== */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const segments = Array.from(document.querySelectorAll('.progress-segment'));
+    const dots = Array.from(document.querySelectorAll('.dock-dot'));
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counterEl = document.getElementById('slide-counter');
+    const phoneFrame = document.getElementById('phone-frame');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active', 'prev');
+        if (i === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else if (i < currentSlide) {
+          slide.classList.add('prev');
+        }
+      });
+
+      segments.forEach((seg, i) => {
+        seg.classList.toggle('completed', i < currentSlide);
+        seg.classList.toggle('active', i === currentSlide);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+
+      counterEl.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      if (currentSlide === 3) {
+        initScratchCard();
+      }
+      if (currentSlide === totalSlides - 1) {
+        launchConfetti(90);
+        playChord([523.25, 659.25, 783.99, 1046.5]);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    document.getElementById('tap-left').addEventListener('click', prevSlide);
+    document.getElementById('tap-right').addEventListener('click', nextSlide);
+
+    segments.forEach((seg) => {
+      seg.addEventListener('click', () => goToSlide(parseInt(seg.dataset.step, 10)));
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.dot, 10)));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.isContentEditable) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Touch swipe navigation (disabled while scratching canvas)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isScratchingNow = false;
+
+    phoneFrame.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.target && e.target.id === 'scratch-canvas') {
+          isScratchingNow = true;
+          return;
+        }
+        isScratchingNow = false;
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      },
+      { passive: true }
+    );
+
+    phoneFrame.addEventListener(
+      'touchend',
+      (e) => {
+        if (isScratchingNow) {
+          isScratchingNow = false;
+          return;
+        }
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      },
+      { passive: true }
+    );
+
+    /* ==========================================================================
+       SLIDE 1: INTERACTIVE HEART-LOCK UNLOCK BUTTON
+       ========================================================================== */
+    const unlockBtn = document.getElementById('unlock-btn');
+    const unlockIcon = document.getElementById('unlock-icon');
+    const unlockText = document.getElementById('unlock-text');
+    let isUnlocked = false;
+
+    unlockBtn.addEventListener('click', () => {
+      playChord([523.25, 659.25, 783.99]);
+      if (!isUnlocked) {
+        isUnlocked = true;
+        unlockBtn.classList.add('unlocked');
+        unlockIcon.className = 'fa-solid fa-heart';
+        unlockText.textContent = 'Unlocked! Entering... ✨';
+        launchConfetti(45);
+        setTimeout(() => nextSlide(), 550);
+      } else {
+        nextSlide();
+      }
+    });
+
+    /* ==========================================================================
+       SLIDE 2: APPLAUSE & CHEERS FLOATING PRAISE BADGES
+       ========================================================================== */
+    let prideCount = 0;
+    const praiseList = [
+      'Unstoppable! 🚀',
+      'My Hero! 🏆',
+      'So Proud! 🌟',
+      '10/10 Effort! 🔥',
+      'You Inspire Me! 💚',
+      'Hardest Worker! 💙'
+    ];
+
+    document.getElementById('applause-btn').addEventListener('click', () => {
+      prideCount++;
+      document.getElementById('applause-count').textContent = prideCount;
+      playChord([659.25, 880]);
+
+      const badge = document.createElement('div');
+      badge.className = 'praise-pop';
+      badge.textContent = praiseList[prideCount % praiseList.length];
+      badge.style.left = `${16 + Math.random() * 50}%`;
+      badge.style.bottom = '130px';
+      phoneFrame.appendChild(badge);
+      setTimeout(() => badge.remove(), 1500);
+    });
+
+    /* ==========================================================================
+       SLIDE 3: 3D GRATITUDE FLIP CARDS
+       ========================================================================== */
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+      playTone(620, 0.12, 'sine');
+    }
+
+    /* ==========================================================================
+       SLIDE 4: HTML5 <canvas> BOYFRIEND SCRATCH-OFF TICKET
+       ========================================================================== */
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const scratchWrapper = document.getElementById('scratch-wrapper');
+    const sCtx = scratchCanvas.getContext('2d');
+    let scratchInitialized = false;
+    let isPointerDown = false;
+
+    function initScratchCard(forceReset = false) {
+      if (scratchInitialized && !forceReset) return;
+      const rect = scratchWrapper.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+
+      // Golden-Yellow Metallic Foil Gradient
+      const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+      grad.addColorStop(0, '#facc15');
+      grad.addColorStop(0.5, '#fde047');
+      grad.addColorStop(1, '#eab308');
+
+      sCtx.globalCompositeOperation = 'source-over';
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      // Decorative Stripes & Prompt Text
+      sCtx.fillStyle = 'rgba(6, 40, 61, 0.12)';
+      for (let i = -scratchCanvas.height; i < scratchCanvas.width; i += 24) {
+        sCtx.fillRect(i, 0, 10, scratchCanvas.height);
+      }
+
+      sCtx.fillStyle = '#06283d';
+      sCtx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('✨ SCRATCH HERE TO REVEAL ✨', scratchCanvas.width / 2, scratchCanvas.height / 2 - 4);
+      sCtx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+      sCtx.fillText('(Rub with finger or mouse)', scratchCanvas.width / 2, scratchCanvas.height / 2 + 18);
+
+      scratchInitialized = true;
+    }
+
+    function scratchAt(clientX, clientY) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(x, y, 24, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      isPointerDown = true;
+      scratchAt(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', () => {
+      isPointerDown = false;
+    });
+    scratchCanvas.addEventListener('mousemove', (e) => {
+      if (!isPointerDown) return;
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    scratchCanvas.addEventListener(
+      'touchstart',
+      (e) => {
+        isPointerDown = true;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      },
+      { passive: true }
+    );
+    scratchCanvas.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!isPointerDown) return;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      },
+      { passive: true }
+    );
+    scratchCanvas.addEventListener('touchend', () => {
+      isPointerDown = false;
+    });
+
+    document.getElementById('reset-scratch-btn').addEventListener('click', () => {
+      initScratchCard(true);
+      playTone(523.25, 0.12);
+    });
+
+    /* ==========================================================================
+       SLIDE 5: LOVE & VIBE EQUALIZER + OVERCHARGE TO ∞%
+       ========================================================================== */
+    const statValues = [98, 100, 100, 100];
+    function chargeStat(rowEl, idx) {
+      statValues[idx] = Math.min(150, statValues[idx] + 10);
+      rowEl.querySelector('.eq-val').textContent = `${statValues[idx]}% 🔥`;
+      rowEl.querySelector('.eq-fill').style.width = '100%';
+      playTone(580 + idx * 70, 0.12);
+    }
+
+    let overchargeClicks = 0;
+    const totalScoreEl = document.getElementById('total-vibe-score');
+    const overchargeBtn = document.getElementById('overcharge-btn');
+
+    overchargeBtn.addEventListener('click', () => {
+      overchargeClicks++;
+      phoneFrame.classList.remove('shake-active');
+      void phoneFrame.offsetWidth;
+      phoneFrame.classList.add('shake-active');
+      playChord([523.25, 659.25, 783.99, 1046.5]);
+
+      if (overchargeClicks < 3) {
+        const pct = 100 + overchargeClicks * 250;
+        totalScoreEl.textContent = `${pct}% ⚡`;
+        overchargeBtn.textContent = `⚡ KEEP CHARGING (${pct}%)!`;
+        launchConfetti(35);
+      } else {
+        totalScoreEl.textContent = '∞% OVERCHARGED! 💙💛💚';
+        overchargeBtn.textContent = '🌟 MAXIMUM INFINITE POWER REACHED! 🌟';
+        launchConfetti(90);
+      }
+    });
+
+    /* ==========================================================================
+       SLIDE 6: CUSTOM HTML5 <canvas> SPIN THE REWARD WHEEL
+       ========================================================================== */
+    const wheelCanvas = document.getElementById('wheel-canvas');
+    const wCtx = wheelCanvas.getContext('2d');
+    const wheelBanner = document.getElementById('wheel-banner');
+    const spinWheelBtn = document.getElementById('spin-wheel-btn');
+
+    const slices = [
+      { label: 'Dinner Choice', color: '#0284c7', text: '#ffffff', prize: '🍽️ Winner: Your Choice Dinner Date!' },
+      { label: 'Back Massage', color: '#facc15', text: '#06283d', prize: '💆‍♂️ Winner: 15-Min Relaxing Back Massage!' },
+      { label: 'Movie Pick', color: '#10b981', text: '#ffffff', prize: '🎬 Winner: Full Control of Movie Night!' },
+      { label: 'Ice Cream Run', color: '#38bdf8', text: '#06283d', prize: '🍦 Winner: Late-Night Ice Cream Run!' },
+      { label: 'Unlimited Hugs', color: '#fde047', text: '#06283d', prize: '🫂 Winner: Unlimited Bear Hugs & Kisses!' },
+      { label: 'No-Chores Pass', color: '#059669', text: '#ffffff', prize: '🛋️ Winner: Official No-Chores Day Pass!' }
+    ];
+
+    let currentAngle = 0;
+    let wheelSpinning = false;
+
+    function drawRewardWheel(rotationRad = 0) {
+      const cx = wheelCanvas.width / 2;
+      const cy = wheelCanvas.height / 2;
+      const radius = cx - 8;
+      const arc = (Math.PI * 2) / slices.length;
+
+      wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+      slices.forEach((slice, i) => {
+        const start = rotationRad + i * arc;
+        const end = start + arc;
+
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, radius, start, end);
+        wCtx.closePath();
+        wCtx.fillStyle = slice.color;
+        wCtx.fill();
+        wCtx.lineWidth = 2;
+        wCtx.strokeStyle = '#ffffff';
+        wCtx.stroke();
+
+        // Slice Label
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(start + arc / 2);
+        wCtx.textAlign = 'right';
+        wCtx.fillStyle = slice.text;
+        wCtx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+        wCtx.fillText(slice.label, radius - 14, 4);
+        wCtx.restore();
+      });
+
+      // Outer Ring & Center Hub
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+      wCtx.lineWidth = 5;
+      wCtx.strokeStyle = '#06283d';
+      wCtx.stroke();
+
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 20, 0, Math.PI * 2);
+      wCtx.fillStyle = '#06283d';
+      wCtx.fill();
+      wCtx.fillStyle = '#facc15';
+      wCtx.font = '14px sans-serif';
+      wCtx.textAlign = 'center';
+      wCtx.textBaseline = 'middle';
+      wCtx.fillText('★', cx, cy);
+    }
+
+    drawRewardWheel(0);
+
+    spinWheelBtn.addEventListener('click', () => {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      wheelBanner.textContent = 'Spinning the wheel... 🎡';
+
+      const spinDuration = 3200;
+      const startAngle = currentAngle;
+      const totalSpin = Math.PI * 10 + Math.random() * Math.PI * 4;
+      const startTime = performance.now();
+      let lastTickSlice = -1;
+
+      function animateWheel(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / spinDuration);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        currentAngle = startAngle + totalSpin * easeOut;
+
+        drawRewardWheel(currentAngle);
+
+        // Web Audio Ticking Sound
+        const arc = (Math.PI * 2) / slices.length;
+        const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const sliceIdx = Math.floor(pointerAngle / arc) % slices.length;
+        if (sliceIdx !== lastTickSlice) {
+          lastTickSlice = sliceIdx;
+          playTone(760, 0.04, 'square');
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animateWheel);
+        } else {
+          wheelSpinning = false;
+          wheelBanner.textContent = slices[sliceIdx].prize;
+          playChord([523.25, 659.25, 783.99, 1046.5]);
+          launchConfetti(45);
+        }
+      }
+
+      requestAnimationFrame(animateWheel);
+    });
+
+    /* ==========================================================================
+       SLIDE 7: PERFORATED VIP BOYFRIEND VOUCHERS
+       ========================================================================== */
+    function claimTicket(card) {
+      const isClaimed = card.classList.toggle('redeemed');
+      const stamp = card.querySelector('.ticket-stamp');
+      if (isClaimed) {
+        stamp.textContent = 'REDEEMED ✓';
+        playChord([587.33, 739.99, 880]);
+        launchConfetti(30);
+      } else {
+        stamp.textContent = 'Claim';
+      }
+    }
+
+    /* ==========================================================================
+       SLIDE 8: HEART/FINGERPRINT STAMP & BLUE-YELLOW-GREEN CONFETTI CANNON
+       ========================================================================== */
+    const heartStampBtn = document.getElementById('heart-stamp-btn');
+    const stampLabel = document.getElementById('stamp-label');
+    heartStampBtn.addEventListener('click', () => {
+      heartStampBtn.classList.add('stamped');
+      stampLabel.textContent = 'SEALED WITH LOVE ✓';
+      playChord([523.25, 659.25, 783.99, 1046.5]);
+      launchConfetti(65);
+    });
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = phoneFrame.clientWidth;
+      confettiCanvas.height = phoneFrame.clientHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    // Electric Blue, Sunshine Yellow & Emerald/Lime Green Palette
+    const paletteColors = ['#0284c7', '#38bdf8', '#facc15', '#fde047', '#10b981', '#4ade80'];
+
+    function launchConfetti(count = 95) {
+      resizeConfetti();
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          size: 6 + Math.random() * 6,
+          color: paletteColors[Math.floor(Math.random() * paletteColors.length)],
+          vx: (Math.random() - 0.5) * 4.2,
+          vy: 2.3 + Math.random() * 3.8,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.16,
+          isStar: Math.random() > 0.5
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        p.vy += 0.035;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.angle);
+        cCtx.fillStyle = p.color;
+        if (p.isStar) {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size / 1.7, 0, Math.PI * 2);
+          cCtx.fill();
+        } else {
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.3);
+        }
+        cCtx.restore();
+      });
+
+      particles = particles.filter((p) => p.y < confettiCanvas.height + 30);
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    document.getElementById('finale-confetti-btn').addEventListener('click', () => {
+      launchConfetti(140);
+      playChord([523.25, 659.25, 783.99, 987.77, 1046.5]);
+    });
+
+    // Initialize on Slide 1
+    goToSlide(0);
+  </script>
+</body>
+</html>
